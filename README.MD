@@ -1,8 +1,12 @@
+<p align="center">
+  <img src="assets/image.png" alt="PQC-TLS-Sim Icon" width="180" />
+</p>
+
 # PQC-TLS-Sim: Post-Quantum TLS 1.3 Handshake & Packet Fragmentation Simulator
 
-[![Go Version](https://shields.io)](https://go.dev)
-[![NIST PQC](https://shields.io)](https://nist.gov)
-[![Zero Allocation](https://shields.io)]()
+[![Go Version](https://img.shields.io/badge/Go-1.23%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
+[![NIST PQC](https://img.shields.io/badge/NIST-PQC%20GO-1E3A8A?style=flat-square&logo=shield&logoColor=white)](https://nist.gov)
+
 
 **PQC-TLS-Sim** is a high-performance, discrete-event network simulator written in Go that models the real-world infrastructure impact of migrating TLS 1.3 handshakes from classical cryptography (`X25519` + `ECDSA`) to hybrid (`X25519MLKEM768`) and pure Post-Quantum Cryptography (`ML-KEM-1024` + `ML-DSA-65`).
 

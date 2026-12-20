@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/image.png" alt="PQC-TLS-Sim Icon" width="180" />
+  <img src="assets/image.png" alt="image.png" width="180" />
 </p>
 
 # PQC-TLS-Sim: Post-Quantum TLS 1.3 Handshake & Packet Fragmentation Simulator

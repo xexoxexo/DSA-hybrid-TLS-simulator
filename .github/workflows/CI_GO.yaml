@@ -1,0 +1,47 @@
+name: Go CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-verify:
+    name: Vet, Race Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify go.mod and dependencies
+        run: go mod verify
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run unit tests with race detector
+        run: go test -v -race ./...
+
+      - name: Build CLI binary
+        run: go build -o ./bin/sim ./cmd/sim
+
+      - name: Smoke test CLI & exports
+        run: |
+          ./bin/sim -mtu=1460 -rtt=60 -bw=5 -queue=2 -cwnd=2 \
+            -export-json=/tmp/report.json \
+            -export-csv=/tmp/report.csv
+          test -s /tmp/report.json
+          test -s /tmp/report.csv

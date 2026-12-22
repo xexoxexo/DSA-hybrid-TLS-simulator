@@ -26,7 +26,7 @@ func GenerateClassicX25519() (HandshakeProfile, error) {
 	pubLen := len(priv.PublicKey().Bytes())
 
 	return HandshakeProfile{
-		Name:             "Classic TLS 1.3 (X25519 + ECDSA)",
+		Name:"Classic TLS 1.3 (X25519 + ECDSA)",
 		ClientHelloBytes: 220 + pubLen,
 		ServerHelloBytes: 150 + pubLen + 1400,
 	}, nil
@@ -48,7 +48,7 @@ func GenerateHybridX25519MLKEM768() (HandshakeProfile, error) {
 	serverKeyShare := len(xPriv.PublicKey().Bytes()) + len(ct)
 
 	return HandshakeProfile{
-		Name:             "Hybrid PQC (X25519MLKEM768 + ECDSA)",
+		Name:"Hybrid PQC (X25519MLKEM768 + ECDSA)",
 		ClientHelloBytes: 220 + clientKeyShare,
 		ServerHelloBytes: 150 + serverKeyShare + 1400,
 	}, nil
@@ -70,7 +70,7 @@ func GeneratePurePQC() (HandshakeProfile, error) {
 	certVerifyBytes := MLDSA65SignatureBytes
 
 	return HandshakeProfile{
-		Name:             "Pure PQC (ML-KEM-1024 + ML-DSA-65)",
+		Name:"Pure PQC (ML-KEM-1024 + ML-DSA-65)",
 		ClientHelloBytes: 220 + clientKeyShare,
 		ServerHelloBytes: 150 + serverKeyShare + certChainBytes + certVerifyBytes,
 	}, nil
@@ -91,7 +91,7 @@ func GeneratePurePQCCompressed() (HandshakeProfile, error) {
 	certVerifyBytes := MLDSA65SignatureBytes + 8
 
 	return HandshakeProfile{
-		Name:             "Pure PQC + RFC 8879 Cert Compression",
+		Name:"Pure PQC + RFC 8879 Cert Compression",
 		ClientHelloBytes: 220 + clientKeyShare,
 		ServerHelloBytes: 150 + serverKeyShare + compressedLeafCert + certVerifyBytes,
 	}, nil

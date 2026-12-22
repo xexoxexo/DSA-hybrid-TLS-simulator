@@ -37,7 +37,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Penggunaan:\n  go run ./cmd/sim [opsi]\n\nOpsi yang tersedia:\n")
 		flag.PrintDefaults()
 		fmt.Fprintf(os.Stderr, "\nContoh Penggunaan Ekspor Grafik:\n")
-		fmt.Fprintf(os.Stderr, "  go run ./cmd/sim -rtt=80 -queue=2 -export-csv=hasil_pqc.csv -export-json=hasil_pqc.json\n")
+		fmt.Fprintf(os.Stderr, "go run ./cmd/sim -rtt=80 -queue=2 -export-csv=hasil_pqc.csv -export-json=hasil_pqc.json\n")
 	}
 
 	flag.Parse()

@@ -38,7 +38,7 @@ jobs:
       - name: Build CLI binary
         run: go build -o ./bin/sim ./cmd/sim
 
-      - name: Smoke test CLI & exports
+      - name: test CLI & exports
         run: |
           ./bin/sim -mtu=1460 -rtt=60 -bw=5 -queue=2 -cwnd=2 \
             -export-json=/tmp/report.json \

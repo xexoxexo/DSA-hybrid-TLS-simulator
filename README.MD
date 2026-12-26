@@ -1,7 +1,7 @@
 # PQC-TLS-Sim: Post-Quantum TLS 1.3 Handshake & Packet Fragmentation Simulator
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/xexoxexo/DSA-hybrid-TLS-simulator/main/src/assets/image.png" alt="image.png" width="180" />
+  <img src="https://raw.githubusercontent.com/xexoxexo/DSA-hybrid-TLS-src/assets/image.png" alt="image.png" width="180" />
 </p>
 
 [![Go Version](https://img.shields.io/badge/Go-1.23%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
